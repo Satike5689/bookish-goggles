@@ -1,0 +1,14 @@
+
+workflows:
+  android-app:
+    name: Build Android App
+    max_build_duration: 60
+    environment:
+      vars:
+        GRADLE_TASK: "assembleDebug"
+    scripts:
+      - name: Build Android APK
+        script: |
+          ./gradlew $GRADLE_TASK
+    artifacts:
+      - app/build/outputs/**/*.apk
